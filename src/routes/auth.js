@@ -13,44 +13,46 @@ const signToken = (id) => {
 
 // Generador de ID manual
 const generateID = () => crypto.randomBytes(10).toString('hex');
+// (Removed duplicate and malformed Swagger comment above.)
 
 /**
  * @swagger
  * /auth/register:
- * post:
- * summary: Registra un usuario en HairBooking
- * tags: [Auth]
- * requestBody:
- * required: true
- * content:
- * application/json:
- * schema:
- * type: object
- * required:
- * - email
- * - password
- * - nombre
- * - apellido1
- * - fecha_nacimiento
- * properties:
- * email:
- * type: string
- * password:
- * type: string
- * nombre:
- * type: string
- * apellido1:
- * type: string
- * apellido2:
- * type: string
- * fecha_nacimiento:
- * type: string
- * format: date
- * example: "1990-12-31"
- * responses:
- * 201:
- * description: Usuario creado exitosamente
+ *   post:
+ *     summary: Registra un usuario en HairBooking
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *               - password
+ *               - nombre
+ *               - apellido1
+ *               - fecha_nacimiento
+ *             properties:
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *               nombre:
+ *                 type: string
+ *               apellido1:
+ *                 type: string
+ *               apellido2:
+ *                 type: string
+ *               fecha_nacimiento:
+ *                 type: string
+ *                 format: date
+ *                 example: "1990-12-31"
+ *     responses:
+ *       201:
+ *         description: Usuario creado exitosamente
  */
+
 router.post('/register', async (req, res) => {
     // Recibimos los campos exactos de tu tabla
     const { email, password, nombre, apellido1, apellido2, fecha_nacimiento } = req.body;
@@ -86,23 +88,23 @@ router.post('/register', async (req, res) => {
 /**
  * @swagger
  * /auth/login:
- * post:
- * summary: Login local
- * tags: [Auth]
- * requestBody:
- * required: true
- * content:
- * application/json:
- * schema:
- * type: object
- * properties:
- * email:
- * type: string
- * password:
- * type: string
- * responses:
- * 200:
- * description: Retorna el Token JWT
+ *   post:
+ *     summary: Login local
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Retorna el Token JWT
  */
 router.post('/login', (req, res, next) => {
     passport.authenticate('local', { session: false }, (err, user, info) => {
