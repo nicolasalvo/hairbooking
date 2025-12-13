@@ -85,6 +85,23 @@ router.post('/register', async (req, res) => {
     }
 });
 
+// --- RUTAS GITHUB ---
+router.get('/github', passport.authenticate('github', { scope: ['user:email'] }));
+
+router.get('/github/callback', 
+    passport.authenticate('github', { session: false, failureRedirect: '/login' }),
+    (req, res) => {
+        // Reutilizamos tu función signToken que ya tienes definida arriba
+        const token = signToken(req.user.ID_Usuario);
+        
+        // Mostramos el mismo HTML de éxito que con Google
+        res.send(`
+            <h1>Login con GitHub Exitoso</h1>
+            <p>Copia tu token:</p>
+            <textarea cols="50" rows="5">${token}</textarea>
+        `);
+    }
+);
 /**
  * @swagger
  * /auth/login:
@@ -130,5 +147,7 @@ router.get('/google/callback',
         `);
     }
 );
+
+
 
 module.exports = router;

@@ -1,0 +1,9 @@
+# Archivos de entorno (SECRETOS - NO SUBIR)
+.env
+
+# Dependencias de Node (son muy pesadas y se instalan solas)
+node_modules/
+
+# Archivos de sistema de Windows/Mac (basura)
+Thumbs.db
+.DS_Store
